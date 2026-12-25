@@ -20,7 +20,7 @@
 | 共地 | GND | 与 USB 转串口模块 GND 相连 |
 | 按键（可选） | PA6 | 按键一端接 PA6，另一端接 GND |
 
-> 若实验板为低电平点亮，将 `User/main.c` 中的 `LED_ACTIVE_HIGH` 改为 `0`。
+> 若实验板为低电平点亮，将 `main.c` 中的 `LED_ACTIVE_HIGH` 改为 `0`。
 
 ## 定时参数
 
@@ -58,12 +58,12 @@
 
 ## 编译与下载
 
-1. 使用 MounRiver Studio 3 打开本工程（工程文件为 `.project` / `.cproject`）。
+1. 解压 `CH32V307_Exp1_MounRiver_Project.zip`，使用 MounRiver Studio 3 打开其中的工程（工程文件为 `.project` / `.cproject`）。
 2. 选择芯片 CH32V307VCT6，编译生成 `obj/CH32V307_Exp1.hex`。
 3. 使用 WCH-Link 连接开发板并下载；USB 转串口接 PA9/PA10 与 GND。
 4. 打开串口助手，选择对应 COM 口，115200-8-N-1，按复位键后即可观察运行并使用指令控制。
 
-已编译固件位于 [`firmware/CH32V307_Exp1.hex`](firmware/CH32V307_Exp1.hex)。
+核心实验源码位于 [`main.c`](main.c)，本次编译固件位于 [`CH32V307_Exp1.hex`](CH32V307_Exp1.hex)。
 
 ## 实测结果
 
@@ -72,18 +72,16 @@
 - 6 种模式位图序列、`+`/`-` 档位、超范围限幅、非法指令提示、`PAUSE`/`RUN` 暂停恢复均通过串口验证。
 - PA6 按键消抖逻辑已实现，本次测试主要使用串口 `PAUSE`/`RUN` 验证暂停恢复。
 
-## 目录结构
+## 仓库文件
 
 ```
 .
-├── Core/            内核驱动
-├── Debug/           调试串口与延时
-├── Ld/              链接脚本
-├── Peripheral/      CH32V30x 外设库
-├── Startup/         启动文件
-├── User/            用户程序（main.c 等）
-├── docs/            系统框图与程序流程图
-├── firmware/        编译生成的 HEX 固件
-├── .cproject/.project  MounRiver Studio 工程文件
-└── README.md
+├── README.md                               项目说明与实验记录
+├── main.c                                  实验核心程序（825 行）
+├── CH32V307_Exp1.hex                       编译生成的固件（37,426 B）
+├── CH32V307_Exp1_MounRiver_Project.zip     完整 MounRiver Studio 工程
+├── fig1_system.png                         硬件连接框图
+└── fig2_flow.png                           程序总体流程图
 ```
+
+`CH32V307_Exp1_MounRiver_Project.zip` 解压后包含完整工程目录：`Core/` 内核驱动、`Debug/` 调试串口与延时、`Ld/` 链接脚本、`Peripheral/` CH32V30x 外设库、`Startup/` 启动文件、`User/` 用户程序，以及 `.cproject` / `.project` 工程文件。
